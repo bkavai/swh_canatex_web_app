@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Color Palette */
+:root {
+  --bg-light: #FAFAFA;
+  --bg-dark:  #FFFFFF;
+  --bg-darker: #F0F0F0;
+  --text-primary: #333333;
+  --text-highlight: #3B82F6;
+  --text-secondary: #555555;
+  --accent: #3B82F6;           /* blue-500 */
+  --accent-hover: #F0F0F0;     /* blue-600 */
+  --border: #E5E7EB;           /* gray-200 */
+  --button-bg: #FFFFFF;
+  --button-text: #FFFFFF;
+}
+body {
+  background: var(--bg-light);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+}
+
+
+/* Layout */
+.App {
+  margin: 0 auto;
+  padding: 0.5rem;
+  max-width: 1245px;
+}
+
+/* Headings */
+h1 {
+  font-size: 2rem;
+  color: var(--text-highlight);
+  margin-bottom: 0.5rem;
+}
+
+/* Search Input Row */
+.search-sort-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding: 0 32px;
+}
+
+.search-sort-row input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.4rem 0.6rem;
+  border: 2px solid var(--border);
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+
+.search-sort-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Table Header + List Items */
+.file-table-container {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.file-header,
+li {
+  display: flex;
+  align-items: left;
+  justify-content: space-between;
+}
+
+.file-header {
+  font-weight: bold;
+  border-radius: 0.5rem;
+  padding: 8px 32px;
+  margin-bottom: 0.5rem;
+  background: var(--bg-darker);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+}
+
+/* List Items */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.5rem;
+  transition: box-shadow 0.2s;
+}
+
+li:hover {
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+}
+
+/* File Columns */
+.file-name {
+  flex: 2;
+}
+
+.file-size {
+  flex: 1;
+}
+
+.file-date {
+  flex: 1;
+}
+
+.file-action {
+  width: 100px;
+  text-align: right;
+}
+
+/* Button */
+li button {
+  /* background: var(--button-bg); */
+  color: var(--button-text);
+  border: none;
+  border-radius: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+li button:hover {
+  background: var(--accent-hover);
+}
+
+/* Sorting */
+.clickable {
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.sort-icon {
+  margin-left: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.file-table-container button {
+  background: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  border-radius: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.file-table-container button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-start; /* 👈 aligns to the left */
+  align-items: center;         /* 👈 vertically center */
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 1rem 0 0.5rem;
+}
+
+.page-btn {
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  min-width: 36px;
+  text-align: center;
+  font-size: 0.9rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.page-btn:hover {
+  background-color: var(--accent);
+  color: white;
+}
+
+.page-btn.active {
+  background-color: #e25c31;
+  color: white;
+  font-weight: bold;
+}
+
+.page-btn:disabled {
+  background-color: #f3f4f6;
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+.page-dots {
+  padding: 6px 10px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.pagination-info {
+  text-align: center;
+    padding: 6px 10px;
+
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.fixed-version-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;      /* ensure it starts from left */
+  right: 0;     /* ensure it stretches fully */
+  width: 100%;  
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  background: #fff;
+  padding: 6px 0;
+  border-top: 1px solid #e0e0e0;
+}
+
+
+
+
+

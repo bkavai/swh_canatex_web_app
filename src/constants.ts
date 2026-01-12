@@ -1,0 +1,1 @@
+export const APP_VERSION = "V1.2.0 — 01 October 2025";
